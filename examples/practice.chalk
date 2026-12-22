@@ -1,0 +1,8 @@
+let n = 7;
+let divisor = 3;
+let q = n / divisor;
+let r = n % divisor;
+assert q * divisor + r == n;
+if r > 0 {
+    print -(q + r);
+}

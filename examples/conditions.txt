@@ -1,0 +1,8 @@
+when 5 b < 200
+continue
+value a % b
+value b != 0 && a / b >= 3
+state
+delete 5
+continue
+quit

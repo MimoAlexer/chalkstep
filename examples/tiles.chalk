@@ -1,0 +1,13 @@
+// Three square tiles in every row.
+input rows;
+assert rows >= 0;
+let edge = 2 + 3;
+let across = 3;
+let total = 0;
+let row = 0;
+while row < rows {
+    let area = edge * edge;
+    total = total + area * across;
+    row = row + 1;
+}
+print total;

@@ -1,0 +1,9 @@
+// Update the counter in the same scope that the guard reads.
+input limit;
+let n = 0;
+let total = 0;
+while n < limit {
+    n = n + 1;
+    total = total + n;
+}
+print total;

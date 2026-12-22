@@ -1,0 +1,12 @@
+when 7 n == 15
+match
+value n
+value total
+watch total
+match
+value total
+match
+value total
+unwatch total
+match
+quit

@@ -1,0 +1,8 @@
+expect
+match
+why output 1
+back
+expect
+value awarded
+match
+quit

@@ -1,0 +1,17 @@
+continue
+history 4
+when 5 b > 100
+reverse
+value b
+history 8
+watch remainder
+reverse
+reverse
+history 2
+rewind 15
+step
+why stack 0
+unwatch remainder
+delete 5
+continue
+quit

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.chb
+*.chs
+*.pyz
+*.whl
+*.jsonl
+!examples/*.jsonl
+.venv/
+build/
+dist/
+*.egg-info/

@@ -1,0 +1,16 @@
+// Print 42 when either input is zero. The first check can skip the second.
+.slot first
+.slot second
+INPUT 0
+INPUT 1
+LOAD 0
+JZ hit
+LOAD 1
+JZ hit
+JUMP done
+hit:
+MARK
+PUSH 42
+PRINT
+done:
+HALT

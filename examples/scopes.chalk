@@ -1,0 +1,9 @@
+let price = 8;
+let units = 3;
+{
+    let price = price - 2;
+    print price * units;
+}
+print price * units;
+assert price == 8;
+assert units && price / units == 2;

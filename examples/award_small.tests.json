@@ -1,0 +1,7 @@
+{
+  "format": "chalkstep-tests/1",
+  "cases": [
+    {"name": "above", "inputs": {"score": 76, "completed": 1}, "output": [1]},
+    {"name": "empty", "inputs": {"score": 0, "completed": 0}, "output": [0]}
+  ]
+}

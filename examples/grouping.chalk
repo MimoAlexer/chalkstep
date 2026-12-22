@@ -1,0 +1,5 @@
+// Which operations run before subtraction?
+fn double(n) = n + n;
+input x;
+print 20 - 3 * double(x);
+print (20 - 3) * double(x);

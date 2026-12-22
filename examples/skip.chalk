@@ -1,0 +1,15 @@
+// Sum the odd integers from 1 through 10.
+let n = 0;
+let total = 0;
+while 1 {
+    n = n + 1;
+    let candidate = n;
+    if candidate > 10 {
+        break;
+    }
+    if candidate % 2 == 0 {
+        continue;
+    }
+    total = total + candidate;
+}
+print total;

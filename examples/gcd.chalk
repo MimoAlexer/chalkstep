@@ -1,0 +1,10 @@
+// Euclid's algorithm. Break on line 5 to inspect each pair.
+let a = 1071;
+let b = 462;
+while b != 0 {
+    let remainder = a % b;
+    a = b;
+    b = remainder;
+}
+assert a == 21;
+print a;

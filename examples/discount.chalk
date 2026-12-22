@@ -1,0 +1,11 @@
+// A fixed per-item saving, multiplied by a changing quantity.
+input items;
+assert items >= 0;
+let total = 0;
+let i = 1;
+while i <= items {
+    total = total + i * 1 * ((12 - 7) * (4 + 2) / 2);
+    i = i + 1;
+}
+assert 1 || (1 / 0);
+print total;

@@ -1,0 +1,13 @@
+{
+  "format": "chalkstep-tests/1",
+  "cases": [
+    {"name": "split", "inputs": {"amount": 17, "parts": 3}, "output": [5, 1]},
+    {"name": "guarded", "inputs": {"amount": 17, "parts": 0}, "output": [0, 0]},
+    {"name": "negative", "inputs": {"amount": -17, "parts": 3}, "output": [-5, -1]},
+    {"name": "truncate to zero", "inputs": {"amount": 1, "parts": -3}, "output": [0, 0]},
+    {"name": "minimum", "inputs": {"amount": -9223372036854775808, "parts": 1},
+     "output": [-9223372036854775808, -1]},
+    {"name": "overflow", "inputs": {"amount": -9223372036854775808, "parts": -1},
+     "error": {"phase": "runtime", "message": "signed 64-bit integer overflow", "line": 2, "column": 27}}
+  ]
+}

@@ -1,0 +1,3 @@
+// An intentional fault. Step through the expression on line 3.
+let units = 0;
+print 6 / units;

@@ -1,0 +1,1494 @@
+[
+  {
+    "id": "clock",
+    "title": "Read a duration",
+    "prompt": "Given a nonnegative number of seconds, print whole hours, leftover minutes and leftover seconds on three separate lines. Hours may exceed 23. Reject negative inputs with assert.",
+    "hints": [
+      "Integer division by 3600 gives the number of complete hours.",
+      "Use the remainder after division by 3600, then split that remainder into minutes and seconds."
+    ],
+    "starter": "input seconds;\nassert seconds >= 0;\n// Print the three parts of the duration.\nprint 0;\nprint 0;\nprint 0;\n",
+    "solution": "input seconds;\nassert seconds >= 0;\nlet rest = seconds % 3600;\nprint seconds / 3600;\nprint rest / 60;\nprint rest % 60;\n",
+    "cases": [
+      {
+        "name": "Zero time",
+        "inputs": {
+          "seconds": 0
+        },
+        "output": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "Just under a minute",
+        "inputs": {
+          "seconds": 59
+        },
+        "output": [
+          0,
+          0,
+          59
+        ]
+      },
+      {
+        "name": "One full minute",
+        "inputs": {
+          "seconds": 60
+        },
+        "output": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "Just under an hour",
+        "inputs": {
+          "seconds": 3599
+        },
+        "output": [
+          0,
+          59,
+          59
+        ]
+      },
+      {
+        "name": "One full hour",
+        "inputs": {
+          "seconds": 3600
+        },
+        "output": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "One of each unit",
+        "inputs": {
+          "seconds": 3661
+        },
+        "output": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Just under a day",
+        "inputs": {
+          "seconds": 86399
+        },
+        "output": [
+          23,
+          59,
+          59
+        ]
+      },
+      {
+        "name": "Hours beyond one day",
+        "inputs": {
+          "seconds": 90061
+        },
+        "output": [
+          25,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Largest second count",
+        "inputs": {
+          "seconds": 9223372036854775807
+        },
+        "output": [
+          2562047788015215,
+          30,
+          7
+        ]
+      },
+      {
+        "name": "Negative seconds",
+        "inputs": {
+          "seconds": -1
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "receipt",
+    "title": "Price a bulk order",
+    "prompt": "The first five units cost 10 credits each. Only units above five cost 7 credits each. Print the total price for a quantity between 0 and 1000000, rejecting other quantities with assert.",
+    "hints": [
+      "The discount does not change the price of the first five units.",
+      "For six units the total is 5 times 10, plus 7."
+    ],
+    "starter": "input quantity;\nassert quantity >= 0 && quantity <= 1000000;\n// Apply the discount only to units beyond the threshold.\nprint quantity * 10;\n",
+    "solution": "input quantity;\nassert quantity >= 0 && quantity <= 1000000;\nif quantity <= 5 {\n    print quantity * 10;\n} else {\n    print 50 + (quantity - 5) * 7;\n}\n",
+    "cases": [
+      {
+        "name": "quantity 0",
+        "inputs": {
+          "quantity": 0
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "quantity 1",
+        "inputs": {
+          "quantity": 1
+        },
+        "output": [
+          10
+        ]
+      },
+      {
+        "name": "quantity 4",
+        "inputs": {
+          "quantity": 4
+        },
+        "output": [
+          40
+        ]
+      },
+      {
+        "name": "quantity 5",
+        "inputs": {
+          "quantity": 5
+        },
+        "output": [
+          50
+        ]
+      },
+      {
+        "name": "quantity 6",
+        "inputs": {
+          "quantity": 6
+        },
+        "output": [
+          57
+        ]
+      },
+      {
+        "name": "quantity 10",
+        "inputs": {
+          "quantity": 10
+        },
+        "output": [
+          85
+        ]
+      },
+      {
+        "name": "quantity 1000000",
+        "inputs": {
+          "quantity": 1000000
+        },
+        "output": [
+          7000015
+        ]
+      },
+      {
+        "name": "quantity -1",
+        "inputs": {
+          "quantity": -1
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      },
+      {
+        "name": "quantity 1000001",
+        "inputs": {
+          "quantity": 1000001
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "countdown",
+    "title": "Print a countdown",
+    "prompt": "Given n from 0 to 20, print every integer from n down through 0. Include both endpoints. Reject other inputs with assert.",
+    "hints": [
+      "The loop should still run when n is zero.",
+      "Make the loop test n >= 0 and reduce n after printing it."
+    ],
+    "starter": "input n;\nassert n >= 0 && n <= 20;\n// Print the whole countdown, including zero.\nprint n;\n",
+    "solution": "input n;\nassert n >= 0 && n <= 20;\nwhile n >= 0 {\n    print n;\n    n = n - 1;\n}\n",
+    "cases": [
+      {
+        "name": "start at 0",
+        "inputs": {
+          "n": 0
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "start at 1",
+        "inputs": {
+          "n": 1
+        },
+        "output": [
+          1,
+          0
+        ]
+      },
+      {
+        "name": "start at 2",
+        "inputs": {
+          "n": 2
+        },
+        "output": [
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "start at 5",
+        "inputs": {
+          "n": 5
+        },
+        "output": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "start at 20",
+        "inputs": {
+          "n": 20
+        },
+        "output": [
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12,
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "start at -1",
+        "inputs": {
+          "n": -1
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      },
+      {
+        "name": "start at 21",
+        "inputs": {
+          "n": 21
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "digits",
+    "title": "Add the decimal digits",
+    "prompt": "Print the sum of the decimal digits of a nonnegative integer n. Zero has digit sum zero. Reject negative inputs with assert.",
+    "hints": [
+      "The last digit of a nonnegative integer is the remainder when dividing by 10.",
+      "Add that digit to a running total, then set n to n / 10 to discard it."
+    ],
+    "starter": "input n;\nassert n >= 0;\nlet total = 0;\n// Peel off one digit per iteration.\nprint total;\n",
+    "solution": "input n;\nassert n >= 0;\nlet total = 0;\nwhile n {\n    total = total + n % 10;\n    n = n / 10;\n}\nprint total;\n",
+    "cases": [
+      {
+        "name": "Digit sum of zero",
+        "inputs": {
+          "n": 0
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Single digit",
+        "inputs": {
+          "n": 9
+        },
+        "output": [
+          9
+        ]
+      },
+      {
+        "name": "First two-digit number",
+        "inputs": {
+          "n": 10
+        },
+        "output": [
+          1
+        ]
+      },
+      {
+        "name": "Zeros in the middle",
+        "inputs": {
+          "n": 1001
+        },
+        "output": [
+          2
+        ]
+      },
+      {
+        "name": "Scattered nonzero digits",
+        "inputs": {
+          "n": 1200304
+        },
+        "output": [
+          10
+        ]
+      },
+      {
+        "name": "Every decimal digit",
+        "inputs": {
+          "n": 9876543210
+        },
+        "output": [
+          45
+        ]
+      },
+      {
+        "name": "One followed by eighteen zeros",
+        "inputs": {
+          "n": 1000000000000000000
+        },
+        "output": [
+          1
+        ]
+      },
+      {
+        "name": "Largest possible digit sum",
+        "inputs": {
+          "n": 8999999999999999999
+        },
+        "output": [
+          170
+        ]
+      },
+      {
+        "name": "Largest signed integer",
+        "inputs": {
+          "n": 9223372036854775807
+        },
+        "output": [
+          88
+        ]
+      },
+      {
+        "name": "Negative digit input",
+        "inputs": {
+          "n": -123
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gcd",
+    "title": "Keep a loop invariant",
+    "prompt": "Print the greatest common divisor of nonnegative integers a and b. Use 0 for the pair (0, 0). Reject negative inputs with assert.",
+    "hints": [
+      "Replacing (a, b) by (b, a % b) keeps the same greatest common divisor when b is nonzero.",
+      "Store a % b in a local variable before the two assignments. At loop exit a is the answer."
+    ],
+    "starter": "input a;\ninput b;\nassert a >= 0 && b >= 0;\n// Reduce the pair without losing its common divisors.\nprint a;\n",
+    "solution": "input a;\ninput b;\nassert a >= 0 && b >= 0;\nwhile b {\n    let r = a % b;\n    a = b;\n    b = r;\n}\nprint a;\n",
+    "cases": [
+      {
+        "name": "pair 0, 0",
+        "inputs": {
+          "a": 0,
+          "b": 0
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "pair 0, 17",
+        "inputs": {
+          "a": 0,
+          "b": 17
+        },
+        "output": [
+          17
+        ]
+      },
+      {
+        "name": "pair 12, 0",
+        "inputs": {
+          "a": 12,
+          "b": 0
+        },
+        "output": [
+          12
+        ]
+      },
+      {
+        "name": "pair 10, 10",
+        "inputs": {
+          "a": 10,
+          "b": 10
+        },
+        "output": [
+          10
+        ]
+      },
+      {
+        "name": "pair 17, 13",
+        "inputs": {
+          "a": 17,
+          "b": 13
+        },
+        "output": [
+          1
+        ]
+      },
+      {
+        "name": "pair 120, 84",
+        "inputs": {
+          "a": 120,
+          "b": 84
+        },
+        "output": [
+          12
+        ]
+      },
+      {
+        "name": "pair 1071, 462",
+        "inputs": {
+          "a": 1071,
+          "b": 462
+        },
+        "output": [
+          21
+        ]
+      },
+      {
+        "name": "pair 462, 1071",
+        "inputs": {
+          "a": 462,
+          "b": 1071
+        },
+        "output": [
+          21
+        ]
+      },
+      {
+        "name": "pair 987, 610",
+        "inputs": {
+          "a": 987,
+          "b": 610
+        },
+        "output": [
+          1
+        ]
+      },
+      {
+        "name": "pair -1, 4",
+        "inputs": {
+          "a": -1,
+          "b": 4
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      },
+      {
+        "name": "pair 5, -1",
+        "inputs": {
+          "a": 5,
+          "b": -1
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "average",
+    "title": "Average without overflowing",
+    "prompt": "Print the integer part of (a + b) / 2 for two nonnegative signed 64-bit integers. Inputs can be as large as 9223372036854775807. Reject negative values with assert.",
+    "hints": [
+      "Adding first may overflow. Divide each input by 2 before combining the two results.",
+      "Each input has remainder 0 or 1. When both are odd their remainders contribute one more."
+    ],
+    "starter": "input a;\ninput b;\nassert a >= 0 && b >= 0;\n// This first attempt can overflow. Repair it.\nprint (a + b) / 2;\n",
+    "solution": "input a;\ninput b;\nassert a >= 0 && b >= 0;\nlet halves = a / 2 + b / 2;\nlet carry = (a % 2 + b % 2) / 2;\nprint halves + carry;\n",
+    "cases": [
+      {
+        "name": "Two zeros",
+        "inputs": {
+          "a": 0,
+          "b": 0
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Half rounds down",
+        "inputs": {
+          "a": 0,
+          "b": 1
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Two odd numbers",
+        "inputs": {
+          "a": 3,
+          "b": 5
+        },
+        "output": [
+          4
+        ]
+      },
+      {
+        "name": "Larger operand first",
+        "inputs": {
+          "a": 13,
+          "b": 8
+        },
+        "output": [
+          10
+        ]
+      },
+      {
+        "name": "Zero with maximum",
+        "inputs": {
+          "a": 0,
+          "b": 9223372036854775807
+        },
+        "output": [
+          4611686018427387903
+        ]
+      },
+      {
+        "name": "Two maximum values",
+        "inputs": {
+          "a": 9223372036854775807,
+          "b": 9223372036854775807
+        },
+        "output": [
+          9223372036854775807
+        ]
+      },
+      {
+        "name": "Adjacent high values",
+        "inputs": {
+          "a": 9223372036854775807,
+          "b": 9223372036854775806
+        },
+        "output": [
+          9223372036854775806
+        ]
+      },
+      {
+        "name": "Sum exceeds maximum by one",
+        "inputs": {
+          "a": 1,
+          "b": 9223372036854775807
+        },
+        "output": [
+          4611686018427387904
+        ]
+      },
+      {
+        "name": "Negative left operand",
+        "inputs": {
+          "a": -1,
+          "b": 7
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      },
+      {
+        "name": "Negative right operand",
+        "inputs": {
+          "a": 7,
+          "b": -1
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "prime",
+    "title": "Find the first divisor",
+    "prompt": "Given n from -1000000 through 1000000, print 1 if it is prime and 0 otherwise. Integers below two are not prime. Reject out-of-range values with assert.",
+    "hints": [
+      "Test trial divisors starting at 2. Stop at the first divisor or when its square exceeds n.",
+      "For n at least 2, advance d while d * d <= n && n % d != 0. On exit, the square test distinguishes the two outcomes."
+    ],
+    "starter": "input n;\nassert n >= -1000000 && n <= 1000000;\n// Distinguish primes from composite numbers and values below 2.\nprint n >= 2;\n",
+    "solution": "input n;\nassert n >= -1000000 && n <= 1000000;\nif n < 2 {\n    print 0;\n} else {\n    let d = 2;\n    while d * d <= n && n % d != 0 {\n        d = d + 1;\n    }\n    print d * d > n;\n}\n",
+    "cases": [
+      {
+        "name": "Lower limit",
+        "inputs": {
+          "n": -1000000
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Zero is not prime",
+        "inputs": {
+          "n": 0
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "One is not prime",
+        "inputs": {
+          "n": 1
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Only even prime",
+        "inputs": {
+          "n": 2
+        },
+        "output": [
+          1
+        ]
+      },
+      {
+        "name": "First odd prime",
+        "inputs": {
+          "n": 3
+        },
+        "output": [
+          1
+        ]
+      },
+      {
+        "name": "Square of two",
+        "inputs": {
+          "n": 4
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Three distinct prime factors",
+        "inputs": {
+          "n": 561
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Square of 997",
+        "inputs": {
+          "n": 994009
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Prime near upper limit",
+        "inputs": {
+          "n": 999983
+        },
+        "output": [
+          1
+        ]
+      },
+      {
+        "name": "Upper limit",
+        "inputs": {
+          "n": 1000000
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "range -1000001",
+        "inputs": {
+          "n": -1000001
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      },
+      {
+        "name": "range 1000001",
+        "inputs": {
+          "n": 1000001
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "leap",
+    "title": "Recognize leap years",
+    "prompt": "Given a positive integer year, print 1 if it is divisible by 400 or if it is divisible by 4 but not by 100. Print 0 otherwise. Use assert to reject zero and negative years. Try writing a helper for divisibility.",
+    "hints": [
+      "Start with a two-parameter function that compares a remainder to zero.",
+      "Test the 400-year exception first. Then combine divisibility by 4 with the negation of divisibility by 100."
+    ],
+    "starter": "fn divides(n, d) = n % d == 0;\ninput year;\nassert year > 0;\n// What happens in a century year?\nprint divides(year, 4);\n",
+    "solution": "fn divides(n, d) = n % d == 0;\nfn leap(y) = divides(y, 400) || (divides(y, 4) && !divides(y, 100));\ninput year;\nassert year > 0;\nprint leap(year);\n",
+    "cases": [
+      {
+        "name": "First year",
+        "inputs": {
+          "year": 1
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Century 1600",
+        "inputs": {
+          "year": 1600
+        },
+        "output": [
+          1
+        ]
+      },
+      {
+        "name": "Century 1700",
+        "inputs": {
+          "year": 1700
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Century 1900",
+        "inputs": {
+          "year": 1900
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Ordinary leap year",
+        "inputs": {
+          "year": 1996
+        },
+        "output": [
+          1
+        ]
+      },
+      {
+        "name": "Millennium",
+        "inputs": {
+          "year": 2000
+        },
+        "output": [
+          1
+        ]
+      },
+      {
+        "name": "Common year",
+        "inputs": {
+          "year": 2023
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Century 2100",
+        "inputs": {
+          "year": 2100
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Century 2400",
+        "inputs": {
+          "year": 2400
+        },
+        "output": [
+          1
+        ]
+      },
+      {
+        "name": "Largest year",
+        "inputs": {
+          "year": 9223372036854775807
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "No year zero",
+        "inputs": {
+          "year": 0
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      },
+      {
+        "name": "Negative year",
+        "inputs": {
+          "year": -4
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "median",
+    "title": "Find the middle value",
+    "prompt": "Print the middle value of three signed integers a, b and c, including ties. Each input may be any signed 64-bit integer. Avoid arithmetic that could overflow. Try using a helper that works with either ordering of its last two parameters.",
+    "hints": [
+      "The middle value is at least one of the other numbers and at most the remaining one.",
+      "Define between(x, y, z) with two inclusive comparisons for each order. If neither a nor b lies between the others, choose c."
+    ],
+    "starter": "fn between(x, y, z) = y <= x && x <= z;\ninput a;\ninput b;\ninput c;\n// Does between handle both orders? What if a is the middle value?\nif between(b, a, c) {\n    print b;\n} else {\n    print c;\n}\n",
+    "solution": "fn between(x, y, z) = (y <= x && x <= z) || (z <= x && x <= y);\ninput a;\ninput b;\ninput c;\nif between(a, b, c) {\n    print a;\n} else {\n    if between(b, a, c) {\n        print b;\n    } else {\n        print c;\n    }\n}\n",
+    "cases": [
+      {
+        "name": "Order 1",
+        "inputs": {
+          "a": -10,
+          "b": 0,
+          "c": 42
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Order 2",
+        "inputs": {
+          "a": -10,
+          "b": 42,
+          "c": 0
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Order 3",
+        "inputs": {
+          "a": 0,
+          "b": -10,
+          "c": 42
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Order 4",
+        "inputs": {
+          "a": 0,
+          "b": 42,
+          "c": -10
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Order 5",
+        "inputs": {
+          "a": 42,
+          "b": -10,
+          "c": 0
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Order 6",
+        "inputs": {
+          "a": 42,
+          "b": 0,
+          "c": -10
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "All equal",
+        "inputs": {
+          "a": 6,
+          "b": 6,
+          "c": 6
+        },
+        "output": [
+          6
+        ]
+      },
+      {
+        "name": "Tie on the left",
+        "inputs": {
+          "a": -8,
+          "b": -8,
+          "c": 2
+        },
+        "output": [
+          -8
+        ]
+      },
+      {
+        "name": "Tie on the right",
+        "inputs": {
+          "a": 4,
+          "b": 7,
+          "c": 7
+        },
+        "output": [
+          7
+        ]
+      },
+      {
+        "name": "Across zero",
+        "inputs": {
+          "a": 9223372036854775807,
+          "b": -9223372036854775808,
+          "c": 0
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "Smallest twice",
+        "inputs": {
+          "a": -9223372036854775808,
+          "b": 9223372036854775807,
+          "c": -9223372036854775808
+        },
+        "output": [
+          -9223372036854775808
+        ]
+      },
+      {
+        "name": "Largest twice",
+        "inputs": {
+          "a": 9223372036854775807,
+          "b": 9223372036854775807,
+          "c": -9223372036854775808
+        },
+        "output": [
+          9223372036854775807
+        ]
+      }
+    ]
+  },
+  {
+    "id": "multiples",
+    "title": "Count each multiple once",
+    "prompt": "Print the sum of all integers from 1 through limit that are divisible by 3 or 5. Count a number divisible by both just once. The sum for zero is zero. Reject limits outside 0 through 1000 with assert.",
+    "hints": [
+      "Increment the loop counter before any continue so every iteration makes progress.",
+      "Skip a number if both remainders are nonzero. Every other number contributes exactly once."
+    ],
+    "starter": "input limit;\nassert 0 <= limit && limit <= 1000;\nlet total = 0;\nlet n = 0;\nwhile n < limit {\n    n = n + 1;\n    if n % 3 == 0 {\n        total = total + n;\n    }\n    if n % 5 == 0 {\n        total = total + n;\n    }\n}\nprint total;\n",
+    "solution": "input limit;\nassert 0 <= limit && limit <= 1000;\nlet total = 0;\nlet n = 0;\nwhile n < limit {\n    n = n + 1;\n    if n % 3 != 0 && n % 5 != 0 {\n        continue;\n    }\n    total = total + n;\n}\nprint total;\n",
+    "cases": [
+      {
+        "name": "Empty sum",
+        "inputs": {
+          "limit": 0
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "No multiples",
+        "inputs": {
+          "limit": 1
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "First three",
+        "inputs": {
+          "limit": 3
+        },
+        "output": [
+          3
+        ]
+      },
+      {
+        "name": "First five",
+        "inputs": {
+          "limit": 5
+        },
+        "output": [
+          8
+        ]
+      },
+      {
+        "name": "Below overlap",
+        "inputs": {
+          "limit": 14
+        },
+        "output": [
+          45
+        ]
+      },
+      {
+        "name": "First overlap",
+        "inputs": {
+          "limit": 15
+        },
+        "output": [
+          60
+        ]
+      },
+      {
+        "name": "After overlap",
+        "inputs": {
+          "limit": 16
+        },
+        "output": [
+          60
+        ]
+      },
+      {
+        "name": "Two overlaps",
+        "inputs": {
+          "limit": 30
+        },
+        "output": [
+          225
+        ]
+      },
+      {
+        "name": "Through 99",
+        "inputs": {
+          "limit": 99
+        },
+        "output": [
+          2318
+        ]
+      },
+      {
+        "name": "Largest limit",
+        "inputs": {
+          "limit": 1000
+        },
+        "output": [
+          234168
+        ]
+      },
+      {
+        "name": "Negative limit",
+        "inputs": {
+          "limit": -1
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      },
+      {
+        "name": "Too many",
+        "inputs": {
+          "limit": 1001
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "packs",
+    "title": "Pack an order exactly",
+    "prompt": "Use packs of 7 and 10 to fill exactly items units with the fewest packs. Print the number of 7-packs and then 10-packs on separate lines. If no exact packing exists, print only -1. Use zero packs for zero items. Reject items outside 0 through 500 with assert.",
+    "hints": [
+      "Start with as many 10-packs as will fit. Check whether the remaining units are divisible by 7.",
+      "Try one fewer 10-pack each time, including zero. The first exact packing uses the fewest packs. Use break when you find it."
+    ],
+    "starter": "input items;\nassert 0 <= items && items <= 500;\nlet tens = items / 10;\nlet left = items - 10 * tens;\n// A smaller number of 10-packs might leave a multiple of 7.\nif left % 7 == 0 {\n    print left / 7;\n    print tens;\n} else {\n    print -1;\n}\n",
+    "solution": "input items;\nassert 0 <= items && items <= 500;\nlet tens = items / 10;\nwhile tens >= 0 {\n    let left = items - 10 * tens;\n    if left % 7 == 0 {\n        print left / 7;\n        print tens;\n        break;\n    }\n    tens = tens - 1;\n}\nif tens < 0 {\n    print -1;\n}\n",
+    "cases": [
+      {
+        "name": "Empty order",
+        "inputs": {
+          "items": 0
+        },
+        "output": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "One unit",
+        "inputs": {
+          "items": 1
+        },
+        "output": [
+          -1
+        ]
+      },
+      {
+        "name": "One seven",
+        "inputs": {
+          "items": 7
+        },
+        "output": [
+          1,
+          0
+        ]
+      },
+      {
+        "name": "One ten",
+        "inputs": {
+          "items": 10
+        },
+        "output": [
+          0,
+          1
+        ]
+      },
+      {
+        "name": "Two sevens",
+        "inputs": {
+          "items": 14
+        },
+        "output": [
+          2,
+          0
+        ]
+      },
+      {
+        "name": "One of each",
+        "inputs": {
+          "items": 17
+        },
+        "output": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Backtrack three times",
+        "inputs": {
+          "items": 35
+        },
+        "output": [
+          5,
+          0
+        ]
+      },
+      {
+        "name": "Largest impossible order",
+        "inputs": {
+          "items": 53
+        },
+        "output": [
+          -1
+        ]
+      },
+      {
+        "name": "Several packings",
+        "inputs": {
+          "items": 70
+        },
+        "output": [
+          0,
+          7
+        ]
+      },
+      {
+        "name": "Largest order",
+        "inputs": {
+          "items": 500
+        },
+        "output": [
+          0,
+          50
+        ]
+      },
+      {
+        "name": "Negative order",
+        "inputs": {
+          "items": -1
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      },
+      {
+        "name": "Order too large",
+        "inputs": {
+          "items": 501
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      }
+    ]
+  },
+  {
+    "id": "table",
+    "title": "Sum selected cells by row",
+    "prompt": "For each row r from 1 through rows, print the sum of the even products r * c that are at most cap, for columns c from 1 through columns. Print 0 for an empty row. With zero rows, print nothing. Reject rows or columns outside 0 through 12 or cap outside 0 through 144 with assert.",
+    "hints": [
+      "Start each new row with a fresh total. Increase the column before you skip an odd product.",
+      "Products increase from left to right. Break out of the inner loop when the cap is exceeded and continue past odd cells."
+    ],
+    "starter": "input rows;\ninput columns;\ninput cap;\nassert 0 <= rows && rows <= 12;\nassert 0 <= columns && columns <= 12;\nassert 0 <= cap && cap <= 144;\nlet r = 0;\nwhile r < rows {\n    r = r + 1;\n    let total = 0;\n    // Visit the columns in this row.\n    print total;\n}\n",
+    "solution": "fn even(x) = x % 2 == 0;\ninput rows;\ninput columns;\ninput cap;\nassert 0 <= rows && rows <= 12;\nassert 0 <= columns && columns <= 12;\nassert 0 <= cap && cap <= 144;\nlet r = 0;\nwhile r < rows {\n    r = r + 1;\n    let total = 0;\n    let c = 0;\n    while c < columns {\n        c = c + 1;\n        let product = r * c;\n        if product > cap {\n            break;\n        }\n        if !even(product) {\n            continue;\n        }\n        total = total + product;\n    }\n    print total;\n}\n",
+    "cases": [
+      {
+        "name": "Zero rows",
+        "inputs": {
+          "rows": 0,
+          "columns": 6,
+          "cap": 30
+        },
+        "output": []
+      },
+      {
+        "name": "Zero columns",
+        "inputs": {
+          "rows": 4,
+          "columns": 0,
+          "cap": 40
+        },
+        "output": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "Zero cap",
+        "inputs": {
+          "rows": 3,
+          "columns": 3,
+          "cap": 0
+        },
+        "output": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "One odd cell",
+        "inputs": {
+          "rows": 1,
+          "columns": 1,
+          "cap": 1
+        },
+        "output": [
+          0
+        ]
+      },
+      {
+        "name": "First even cell",
+        "inputs": {
+          "rows": 1,
+          "columns": 2,
+          "cap": 2
+        },
+        "output": [
+          2
+        ]
+      },
+      {
+        "name": "Cut within a row",
+        "inputs": {
+          "rows": 4,
+          "columns": 5,
+          "cap": 8
+        },
+        "output": [
+          6,
+          20,
+          6,
+          12
+        ]
+      },
+      {
+        "name": "Full table",
+        "inputs": {
+          "rows": 12,
+          "columns": 12,
+          "cap": 144
+        },
+        "output": [
+          42,
+          156,
+          126,
+          312,
+          210,
+          468,
+          294,
+          624,
+          378,
+          780,
+          462,
+          936
+        ]
+      },
+      {
+        "name": "Negative rows",
+        "inputs": {
+          "rows": -1,
+          "columns": 1,
+          "cap": 1
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      },
+      {
+        "name": "Too many rows",
+        "inputs": {
+          "rows": 13,
+          "columns": 1,
+          "cap": 1
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      },
+      {
+        "name": "Negative columns",
+        "inputs": {
+          "rows": 1,
+          "columns": -1,
+          "cap": 1
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      },
+      {
+        "name": "Too many columns",
+        "inputs": {
+          "rows": 1,
+          "columns": 13,
+          "cap": 1
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      },
+      {
+        "name": "Negative cap",
+        "inputs": {
+          "rows": 1,
+          "columns": 1,
+          "cap": -1
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      },
+      {
+        "name": "Cap too high",
+        "inputs": {
+          "rows": 1,
+          "columns": 1,
+          "cap": 145
+        },
+        "error": {
+          "phase": "runtime",
+          "message": "assertion failed"
+        }
+      }
+    ]
+  }
+]

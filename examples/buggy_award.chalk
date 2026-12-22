@@ -1,0 +1,8 @@
+// Intentional boundary error. Find the smallest score that exposes it.
+input score;
+input completed;
+let awarded = 0;
+if completed && score > 75 {
+    awarded = 1;
+}
+print awarded;

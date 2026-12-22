@@ -1,0 +1,10 @@
+locate 2:18
+break-pc 21
+break-pc 30
+continue
+frames
+step
+continue
+frames
+step
+continue

@@ -1,0 +1,6 @@
+// A square and a running total
+fn square(x)= x*x;
+let i=0;let sum =0;
+while i<4 {i=i+1; // count first
+sum=sum+square(i);}
+print sum;// expect 30

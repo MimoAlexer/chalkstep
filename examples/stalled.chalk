@@ -1,0 +1,9 @@
+// A plausible counting mistake. Run lint before trying this loop.
+input limit;
+let n = 0;
+let total = 0;
+while n < limit {
+    let n = n + 1;
+    total = total + n;
+}
+print total;

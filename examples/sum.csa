@@ -1,0 +1,33 @@
+// Repeated addition computes 1 + 2 + ... + n.
+// Slot 0 stores n. Slot 1 stores total.
+.slot n
+.slot total
+MARK
+INPUT 0
+MARK
+PUSH 0
+STORE 1
+
+loop:
+MARK
+LOAD 0
+PUSH 0
+GT
+JZ done
+MARK
+LOAD 1
+LOAD 0
+ADD
+STORE 1
+MARK
+LOAD 0
+PUSH 1
+SUB
+STORE 0
+JUMP loop
+
+done:
+MARK
+LOAD 1
+PRINT
+HALT

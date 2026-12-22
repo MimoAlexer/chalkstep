@@ -1,0 +1,10 @@
+// The host supplies nonnegative integers a and b.
+input a;
+input b;
+assert a >= 0 && b >= 0;
+while b {
+    let r = a % b;
+    a = b;
+    b = r;
+}
+print a;

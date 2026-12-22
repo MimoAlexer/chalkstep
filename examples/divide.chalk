@@ -1,0 +1,3 @@
+input numerator;
+input denominator;
+print numerator / denominator;

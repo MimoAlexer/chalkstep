@@ -1,0 +1,7 @@
+// Squared distance reuses one helper twice.
+fn square(x) = x * x;
+fn distance2(ax, ay, bx, by) = square(bx - ax) + square(by - ay);
+input x;
+input y;
+let d = distance2(0, 0, x, y);
+print d;

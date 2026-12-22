@@ -1,0 +1,7 @@
+let n = 7
+let d = 0
+print 100; n = n / d;
+:last
+n
+:vars
+:quit

@@ -1,0 +1,16 @@
+// Both pushes can supply the left operand to SUB.
+.slot choose
+MARK
+INPUT 0
+MARK
+LOAD 0
+JZ alternate
+PUSH 10
+JUMP join
+alternate:
+PUSH 20
+join:
+PUSH 3
+SUB
+PRINT
+HALT

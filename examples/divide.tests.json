@@ -1,0 +1,11 @@
+{
+  "format": "chalkstep-tests/1",
+  "cases": [
+    {"name": "signed division", "inputs": {"numerator": -7, "denominator": 3},
+     "output": [-2]},
+    {"name": "zero divisor", "inputs": {"numerator": 7, "denominator": 0},
+     "error": {"phase": "runtime", "message": "division by zero", "line": 3, "column": 17}},
+    {"name": "overflow", "inputs": {"numerator": -9223372036854775808, "denominator": -1},
+     "error": {"phase": "runtime", "message": "signed 64-bit integer overflow"}}
+  ]
+}

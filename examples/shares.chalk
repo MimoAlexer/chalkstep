@@ -1,0 +1,8 @@
+// Division only runs for a nonzero denominator.
+fn quotient(n, d) = d ? n / d : 0;
+fn sign(n) = n < 0 ? -1 : n > 0 ? 1 : 0;
+input amount;
+input parts;
+let share = quotient(amount, parts);
+print share;
+print sign(share);

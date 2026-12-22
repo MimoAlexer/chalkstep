@@ -1,0 +1,12 @@
+{
+  "format": "chalkstep-tests/1",
+  "cases": [
+    {"name": "unfinished", "inputs": {"score": 100, "completed": 0}, "output": [0]},
+    {"name": "just below", "inputs": {"score": 74, "completed": 1}, "output": [0]},
+    {"name": "threshold", "inputs": {"score": 75, "completed": 1}, "output": [1],
+     "bindings": {"awarded": 1}},
+    {"name": "above threshold", "inputs": {"score": 90, "completed": 1}, "output": [1]},
+    {"name": "missing completion", "inputs": {"score": 80},
+     "error": {"phase": "input", "line": 3, "column": 7}}
+  ]
+}

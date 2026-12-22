@@ -1,0 +1,14 @@
+// Invalid on purpose. Both arms must reach print with a value.
+.slot flag
+MARK
+INPUT 0
+MARK
+LOAD 0
+JZ missing
+PUSH 1
+JUMP join
+missing:
+MARK
+join:
+PRINT
+HALT

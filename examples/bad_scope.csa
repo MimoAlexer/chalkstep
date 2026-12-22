@@ -1,0 +1,12 @@
+// The first read succeeds. A later path visits it after clearing the slot.
+.slot x
+PUSH 1
+STORE 0
+again:
+MARK
+LOAD 0
+JZ done
+CLEAR 0
+JUMP again
+done:
+HALT

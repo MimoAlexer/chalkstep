@@ -1,0 +1,14 @@
+// Each row adds another unit at the original price.
+input units;
+input price;
+assert units >= 0 && price >= 0;
+const unitPrice = price;
+let row = 1;
+let total = 0;
+while row <= units {
+    const charge = row * unitPrice;
+    print charge;
+    total = total + charge;
+    row = row + 1;
+}
+print total;

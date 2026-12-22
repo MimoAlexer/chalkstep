@@ -1,0 +1,8 @@
+// A finished assignment with at least 75 points earns an award.
+input score;
+input completed;
+let awarded = 0;
+if completed && score >= 75 {
+    awarded = 1;
+}
+print awarded;

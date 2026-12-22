@@ -1,0 +1,9 @@
+break 2
+continue
+why x
+continue
+why x
+why stack 0
+continue
+why output 1
+quit

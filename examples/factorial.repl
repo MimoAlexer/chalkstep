@@ -1,0 +1,14 @@
+// Statements and expressions can share a session.
+let n = 6
+let product = 1
+while n > 1 {
+    product = product * n;
+    n = n - 1;
+}
+product
+:vars
+product = 0
+:undo
+product / 6
+:source
+:quit

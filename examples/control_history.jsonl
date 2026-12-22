@@ -1,0 +1,10 @@
+{"op":"continue"}
+{"op":"why","output":1}
+{"op":"decisions","count":4}
+{"op":"why","branch":65}
+{"op":"break","line":5}
+{"op":"reverse"}
+{"op":"state"}
+{"op":"code","count":5}
+{"op":"source","start":0,"count":60}
+{"op":"quit"}

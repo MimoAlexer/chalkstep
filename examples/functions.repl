@@ -1,0 +1,7 @@
+fn square(x) = x * x
+fn distance2(x,y) = square(x) + square(y)
+let x = 3
+distance2(x, 4)
+square(square(2))
+:source
+:quit

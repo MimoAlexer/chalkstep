@@ -1,0 +1,13 @@
+[build-system]
+requires = []
+build-backend = "tools.wheel"
+backend-path = ["."]
+
+[project]
+name = "chalkstep"
+description = "An embeddable integer language, verified virtual machine and teaching debugger"
+requires-python = ">=3.11"
+dynamic = ["version"]
+
+[project.scripts]
+chalkstep = "chalkstep.__main__:main"

@@ -1,0 +1,15 @@
+// The first ten primes, using trial division.
+let n = 2;
+let count = 0;
+while count < 10 {
+    let d = 2;
+    while d * d <= n && n % d != 0 {
+        d = d + 1;
+    }
+    if d * d > n {
+        print n;
+        count = count + 1;
+    }
+    n = n + 1;
+}
+assert n == 30;

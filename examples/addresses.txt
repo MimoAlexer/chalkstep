@@ -1,0 +1,10 @@
+code 13
+continue
+code
+why stack 0
+why stack 1
+step
+continue
+delete-pc 13
+continue
+quit

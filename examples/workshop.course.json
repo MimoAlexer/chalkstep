@@ -1,0 +1,106 @@
+{
+  "format": "chalkstep-course/1",
+  "lessons": [
+    {
+      "id": "double",
+      "title": "Twice the input",
+      "prompt": "Print twice the value of x. Leave x unchanged and introduce no other global names.",
+      "hints": [
+        "Adding a number to itself doubles it.",
+        "Print the sum directly to keep the original input unchanged."
+      ],
+      "starter": "input x;\nprint 0;\n",
+      "solution": "input x;\nprint x + x;\n",
+      "suite": {
+        "format": "chalkstep-tests/2",
+        "cases": [
+          {
+            "name": "Zero",
+            "inputs": {
+              "x": 0
+            },
+            "output": [
+              0
+            ],
+            "globals": {
+              "x": 0
+            }
+          },
+          {
+            "name": "One",
+            "inputs": {
+              "x": 1
+            },
+            "output": [
+              2
+            ],
+            "globals": {
+              "x": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "clamp",
+      "title": "Limit a score",
+      "prompt": "Print a score between 0 and 100. Map lower scores to 0 and higher scores to 100. Keep values in range unchanged.",
+      "hints": [
+        "There are two boundaries to check.",
+        "Use two if statements, then print the corrected score once."
+      ],
+      "starter": "input score;\nprint score;\n",
+      "solution": "input score;\nif score < 0 { score = 0; }\nif score > 100 { score = 100; }\nprint score;\n",
+      "suite": {
+        "format": "chalkstep-tests/1",
+        "cases": [
+          {
+            "name": "Below",
+            "inputs": {
+              "score": -9
+            },
+            "output": [
+              0
+            ]
+          },
+          {
+            "name": "Zero",
+            "inputs": {
+              "score": 0
+            },
+            "output": [
+              0
+            ]
+          },
+          {
+            "name": "Middle",
+            "inputs": {
+              "score": 52
+            },
+            "output": [
+              52
+            ]
+          },
+          {
+            "name": "Full",
+            "inputs": {
+              "score": 100
+            },
+            "output": [
+              100
+            ]
+          },
+          {
+            "name": "Above",
+            "inputs": {
+              "score": 101
+            },
+            "output": [
+              100
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

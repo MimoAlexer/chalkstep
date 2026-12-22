@@ -1,0 +1,18 @@
+// One route binds a temporary value. Neither route reads it after joining.
+.slot flag
+.slot spare
+INPUT 0
+LOAD 0
+JZ skip
+PUSH 7
+STORE 1
+JUMP join
+skip:
+MARK
+MARK
+MARK
+join:
+MARK
+LOAD 0
+PRINT
+HALT

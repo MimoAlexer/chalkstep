@@ -1,0 +1,9 @@
+{"op":"break","line":5}
+{"op":"continue"}
+{"op":"state"}
+{"op":"inspect","expression":"a % b"}
+{"op":"delete","line":5}
+{"op":"continue"}
+{"op":"output"}
+{"op":"history","count":2}
+{"op":"quit"}

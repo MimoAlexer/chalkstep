@@ -1,0 +1,6 @@
+preview
+match
+why output 1
+back
+expect
+quit
